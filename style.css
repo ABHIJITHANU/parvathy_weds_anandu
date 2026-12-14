@@ -226,7 +226,11 @@ i {
       transparent 60%
     ),
     radial-gradient(40% 40% at 80% 85%, rgba(0, 0, 0, 0.18), transparent 70%),
-    var(--red);
+    linear-gradient(rgba(154, 35, 35, 0.58), rgba(154, 35, 35, 0.58)),
+    url("assets/temple_background.png");
+  background-color: var(--red);
+  background-position: center;
+  background-size: auto, auto, auto, cover;
   color: var(--cream);
   display: grid;
   place-items: center;
@@ -593,12 +597,17 @@ i {
   min-height: 100vh;
   min-height: 100svh;
   background: var(--red);
+  background-image:
+    linear-gradient(rgba(154, 35, 35, 0.58), rgba(154, 35, 35, 0.58)),
+    url("assets/wedding_ring_finger.jpg");
+  background-position: center;
+  background-size: cover;
   color: var(--cream);
   display: grid;
   place-items: center;
   text-align: center;
   position: relative;
-  padding: 6rem 1.5rem 5rem;
+  padding: 10rem 1.5rem 5rem;
 }
 .hero-inner {
   display: flex;
@@ -1691,6 +1700,58 @@ address {
   min-height: 1.5em;
 }
 
+/* ---------- wedding team carousel ---------- */
+.vendor-section {
+  background: #000;
+  overflow: hidden;
+  padding: 1rem 0 1.25rem;
+}
+.vendor-label {
+  color: var(--gold-soft);
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+.vendor-carousel {
+  overflow: hidden;
+}
+.vendor-track {
+  display: flex;
+  width: max-content;
+  animation: vendor-scroll-right 30s linear infinite;
+}
+.vendor-group {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+}
+.vendor-carousel:hover .vendor-track,
+.vendor-carousel:focus-within .vendor-track {
+  animation-play-state: paused;
+}
+.vendor-logo {
+  display: grid;
+  flex: 0 0 clamp(140px, 22vw, 180px);
+  place-items: center;
+  padding: 0 clamp(0.75rem, 2vw, 1.25rem);
+}
+.vendor-logo:first-child {
+  padding-left: 0;
+}
+.vendor-logo img {
+  width: min(100%, 140px);
+  aspect-ratio: 1;
+  border-radius: 0.35rem;
+  object-fit: contain;
+}
+@keyframes vendor-scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 /* ---------- form ---------- */
 .msg-grid {
   display: grid;
@@ -2423,6 +2484,20 @@ form .btn {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+  .vendor-track {
+    animation: none;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+  }
+  .vendor-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .vendor-logo {
+    flex-basis: min(42vw, 180px);
   }
   .audio-control[aria-pressed="true"] .audio-wave i {
     animation: none;
