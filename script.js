@@ -2,6 +2,39 @@
   "use strict";
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const vendorTrack = $(".vendor-track");
+  const vendorCarousel = $(".vendor-carousel");
+  if (vendorTrack && vendorCarousel) {
+    const vendorGroup = $(".vendor-group", vendorTrack);
+    const vendorLogos = [...vendorGroup.children];
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const markDecorative = (element) => {
+      element.setAttribute("aria-hidden", "true");
+      if (element.matches("a")) element.tabIndex = -1;
+      element.querySelectorAll("a").forEach((link) => {
+        link.tabIndex = -1;
+      });
+    };
+    const fillVendorTrack = () => {
+      vendorTrack.replaceChildren(vendorGroup);
+      vendorGroup.replaceChildren(...vendorLogos);
+      if (reducedMotion.matches) return;
+
+      while (vendorGroup.scrollWidth < vendorCarousel.clientWidth) {
+        vendorLogos.forEach((logo) => {
+          const clone = logo.cloneNode(true);
+          markDecorative(clone);
+          vendorGroup.append(clone);
+        });
+      }
+
+      const repeatedGroup = vendorGroup.cloneNode(true);
+      markDecorative(repeatedGroup);
+      vendorTrack.append(repeatedGroup);
+    };
+    fillVendorTrack();
+    new ResizeObserver(fillVendorTrack).observe(vendorCarousel);
+  }
   // content protection: disable right click, drag, and text selection
   document.addEventListener("contextmenu", (event) => event.preventDefault());
   document.addEventListener("dragstart", (event) => event.preventDefault());
